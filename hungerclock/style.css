@@ -1,0 +1,101 @@
+/* One small stylesheet for every page of the HungerClock website.
+   The colours are the app's own greens, so the site feels like the app. */
+
+:root {
+  --bg: #F4F7F2;
+  --card: #FFFFFF;
+  --text: #20392B;
+  --muted: #5F7166;
+  --accent: #3D6B4F;
+  --line: #DCE5DE;
+  --warn-bg: #FBF3E4;
+  --warn-text: #8A6220;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131A16;
+    --card: #1C2520;
+    --text: #E6EEE8;
+    --muted: #A3B4A9;
+    --accent: #8CC5A0;
+    --line: #2C3832;
+    --warn-bg: #2E2717;
+    --warn-text: #E7C27D;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+nav .brand { color: var(--text); font-weight: 700; margin-right: auto; }
+
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 36px 0 8px; }
+h3 { font-size: 17px; margin: 22px 0 4px; }
+
+a { color: var(--accent); }
+
+.updated { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+
+.card.warn { background: var(--warn-bg); border-color: transparent; color: var(--warn-text); }
+
+.links { display: grid; gap: 12px; margin-top: 24px; }
+
+.links a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.links a span { display: block; color: var(--muted); font-weight: 400; font-size: 15px; }
+.links a:hover { border-color: var(--accent); }
+
+ol li, ul li { margin: 4px 0; }
+
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
